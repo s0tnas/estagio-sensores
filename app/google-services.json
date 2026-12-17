@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "501461193815",
+    "project_id": "estagio-dissertacao",
+    "storage_bucket": "estagio-dissertacao.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:501461193815:android:11fb83ad8701c0a5e9bf12",
+        "android_client_info": {
+          "package_name": "com.example.myapplication"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyA2KWDCUFNX0DPsDBeqd75b9VKq3R2uKjs"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

@@ -13,9 +13,11 @@ class AccelerometerSensorListener : SensorEventListener {
     }
 
     private lateinit var sensorManager: SensorManager
+    private lateinit var ourAccelerometerViewModel: AccelerometerViewModel
 
-    fun setSensorManager(sensorMan: SensorManager) {
+    fun setSensorManager(sensorMan: SensorManager, aViewModel: AccelerometerViewModel) {
         sensorManager = sensorMan
+        ourAccelerometerViewModel = aViewModel
     }
 
     override fun onSensorChanged(event: SensorEvent) {
@@ -23,10 +25,10 @@ class AccelerometerSensorListener : SensorEventListener {
         AccelerometerData.valueY = event.values[1]
         AccelerometerData.valueZ = event.values[2]
         AccelerometerData.accuracy = event.accuracy
-        sensorManager.unregisterListener(this)
-        Log.d(TAG,
-            "[SENSOR] - X=${AccelerometerData.valueX}, Y=${AccelerometerData.valueY}, Z=${AccelerometerData.valueZ}"
-        )
+        ourAccelerometerViewModel.currentAccelerometerData.value = AccelerometerData
+
+        // Save sensor reading to Cloud Firestore
+        SensorFirestoreHelper.saveSensorReading("ACCELEROMETER", event.values, event.accuracy)
     }
 
     override fun onAccuracyChanged(sensor: Sensor?, accuracy: Int) {}
