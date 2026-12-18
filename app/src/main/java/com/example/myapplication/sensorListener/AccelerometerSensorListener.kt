@@ -1,8 +1,12 @@
-package com.example.myapplication
+package com.example.myapplication.sensorListener
 
+import android.hardware.Sensor
 import android.hardware.SensorEvent
 import android.hardware.SensorEventListener
 import android.hardware.SensorManager
+import com.example.myapplication.viewModel.AccelerometerViewModel
+import com.example.myapplication.sensorData.AccelerometerData
+import com.example.myapplication.SensorFirestoreHelper
 
 class AccelerometerSensorListener : SensorEventListener {
 
@@ -15,15 +19,17 @@ class AccelerometerSensorListener : SensorEventListener {
     }
 
     override fun onSensorChanged(event: SensorEvent) {
-        AccelerometerData.accel_valueX = event.values[0]
-        AccelerometerData.accel_valueY = event.values[1]
-        AccelerometerData.accel_valueZ = event.values[2]
-        AccelerometerData.accuracy = event.accuracy
-        ourAccelerometerViewModel.currentAccelerometerData.value = AccelerometerData
+        val data = AccelerometerData(
+            accelValueX = event.values[0],
+            accelValueY = event.values[1],
+            accelValueZ = event.values[2],
+            accuracy = event.accuracy
+        )
+        ourAccelerometerViewModel.currentAccelerometerData.value = data
 
         // Save sensor reading to Cloud Firestore
         SensorFirestoreHelper.saveSensorReading("ACCELEROMETER", event.values, event.accuracy)
     }
 
-    override fun onAccuracyChanged(sensor: android.hardware.Sensor?, accuracy: Int) {}
+    override fun onAccuracyChanged(sensor: Sensor?, accuracy: Int) {}
 }

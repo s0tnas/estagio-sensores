@@ -1,8 +1,12 @@
-package com.example.myapplication
+package com.example.myapplication.sensorListener
 
+import android.hardware.Sensor
 import android.hardware.SensorEvent
 import android.hardware.SensorEventListener
 import android.hardware.SensorManager
+import com.example.myapplication.viewModel.GyroscopeViewModel
+import com.example.myapplication.sensorData.GyroscopeData
+import com.example.myapplication.SensorFirestoreHelper
 
 class GyroscopeSensorListener : SensorEventListener {
 
@@ -15,15 +19,17 @@ class GyroscopeSensorListener : SensorEventListener {
     }
 
     override fun onSensorChanged(event: SensorEvent) {
-        GyroscopeData.gyro_valueX = event.values[0]
-        GyroscopeData.gyro_valueY = event.values[1]
-        GyroscopeData.gyro_valueZ = event.values[2]
-        GyroscopeData.accuracy = event.accuracy
-        ourGyroscopeViewModel.currentGyroscopeData.value = GyroscopeData
+        val data = GyroscopeData(
+            gyroValueX = event.values[0],
+            gyroValueY = event.values[1],
+            gyroValueZ = event.values[2],
+            accuracy = event.accuracy
+        )
+        ourGyroscopeViewModel.currentGyroscopeData.value = data
 
         // Save sensor reading to Cloud Firestore
         SensorFirestoreHelper.saveSensorReading("Gyroscope", event.values, event.accuracy)
     }
 
-    override fun onAccuracyChanged(sensor: android.hardware.Sensor?, accuracy: Int) {}
+    override fun onAccuracyChanged(sensor: Sensor?, accuracy: Int) {}
 }

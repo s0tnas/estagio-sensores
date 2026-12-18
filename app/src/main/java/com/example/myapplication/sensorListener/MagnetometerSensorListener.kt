@@ -1,8 +1,12 @@
-package com.example.myapplication
+package com.example.myapplication.sensorListener
 
+import android.hardware.Sensor
 import android.hardware.SensorEvent
 import android.hardware.SensorEventListener
 import android.hardware.SensorManager
+import com.example.myapplication.viewModel.MagnetometerViewModel
+import com.example.myapplication.sensorData.MagnetometerData
+import com.example.myapplication.SensorFirestoreHelper
 
 class MagnetometerSensorListener : SensorEventListener {
 
@@ -15,15 +19,17 @@ class MagnetometerSensorListener : SensorEventListener {
     }
 
     override fun onSensorChanged(event: SensorEvent) {
-        MagnetometerData.mag_valueX = event.values[0]
-        MagnetometerData.mag_valueY = event.values[1]
-        MagnetometerData.mag_valueZ = event.values[2]
-        MagnetometerData.accuracy = event.accuracy
-        ourMagnetometerViewModel.currentMagnetometerData.value = MagnetometerData
+        val data = MagnetometerData(
+            magValueX = event.values[0],
+            magValueY = event.values[1],
+            magValueZ = event.values[2],
+            accuracy = event.accuracy
+        )
+        ourMagnetometerViewModel.currentMagnetometerData.value = data
 
         // Save sensor reading to Cloud Firestore
         SensorFirestoreHelper.saveSensorReading("MAGNETOMETER", event.values, event.accuracy)
     }
 
-    override fun onAccuracyChanged(sensor: android.hardware.Sensor?, accuracy: Int) {}
+    override fun onAccuracyChanged(sensor: Sensor?, accuracy: Int) {}
 }
