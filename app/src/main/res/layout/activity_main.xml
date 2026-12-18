@@ -6,99 +6,260 @@
     android:layout_height="match_parent">
 
     <TextView
-        android:id="@+id/value_for_z"
+        android:id="@+id/gyro_x_val"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:layout_marginStart="100dp"
-        android:layout_marginBottom="212dp"
+        android:layout_marginTop="32dp"
+        android:layout_marginEnd="128dp"
         android:text="0"
         android:textSize="20sp"
-        app:layout_constraintBottom_toTopOf="@+id/stop_button"
-        app:layout_constraintStart_toEndOf="@+id/accel_Z" />
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/accel_z_val" />
 
     <TextView
-        android:id="@+id/value_for_y"
+        android:id="@+id/gyro_z_val"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:layout_marginStart="100dp"
-        android:layout_marginBottom="53dp"
+        android:layout_marginTop="16dp"
+        android:layout_marginEnd="128dp"
         android:text="0"
         android:textSize="20sp"
-        app:layout_constraintBottom_toTopOf="@+id/value_for_z"
-        app:layout_constraintStart_toEndOf="@+id/accel_Y" />
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/gyro_y_val" />
+
+    <TextView
+        android:id="@+id/gyro_y_val"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="16dp"
+        android:layout_marginEnd="128dp"
+        android:text="0"
+        android:textSize="20sp"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/gyro_x_val" />
+
+    <TextView
+        android:id="@+id/gyro_Y"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="16dp"
+        android:layout_marginEnd="86dp"
+        android:text="Y"
+        android:textSize="20sp"
+        app:layout_constraintEnd_toStartOf="@+id/gyro_y_val"
+        app:layout_constraintTop_toBottomOf="@+id/gyro_X" />
+
+    <TextView
+        android:id="@+id/gyro_X"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="32dp"
+        android:layout_marginEnd="86dp"
+        android:text="X"
+        android:textSize="20sp"
+        app:layout_constraintEnd_toStartOf="@+id/gyro_x_val"
+        app:layout_constraintTop_toBottomOf="@+id/accel_Z" />
+
+    <TextView
+        android:id="@+id/gyro_Z"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="16dp"
+        android:layout_marginEnd="86dp"
+        android:text="Z"
+        android:textSize="20sp"
+        app:layout_constraintEnd_toStartOf="@+id/gyro_z_val"
+        app:layout_constraintTop_toBottomOf="@+id/gyro_Y" />
 
     <TextView
         android:id="@+id/accel_Z"
-        android:layout_width="158dp"
+        android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:layout_marginStart="15dp"
-        android:layout_marginBottom="212dp"
-        android:text="Accelerometer Z"
+        android:layout_marginTop="16dp"
+        android:layout_marginEnd="86dp"
+        android:text="Z"
         android:textSize="20sp"
-        app:layout_constraintBottom_toTopOf="@+id/register_button"
-        app:layout_constraintStart_toStartOf="parent" />
+        app:layout_constraintEnd_toStartOf="@+id/accel_z_val"
+        app:layout_constraintTop_toBottomOf="@+id/accel_Y" />
 
     <TextView
         android:id="@+id/accel_Y"
-        android:layout_width="158dp"
+        android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:layout_marginStart="15dp"
-        android:layout_marginBottom="292dp"
-        android:text="Accelerometer Y"
+        android:layout_marginTop="16dp"
+        android:layout_marginEnd="86dp"
+        android:text="Y"
         android:textSize="20sp"
-        app:layout_constraintBottom_toTopOf="@+id/register_button"
-        app:layout_constraintStart_toStartOf="parent" />
+        app:layout_constraintEnd_toStartOf="@+id/accel_y_val"
+        app:layout_constraintTop_toBottomOf="@+id/accel_X" />
 
     <TextView
-        android:id="@+id/accel_X"
-        android:layout_width="158dp"
+        android:id="@+id/accel_z_val"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="16dp"
+        android:layout_marginEnd="128dp"
+        android:text="0"
+        android:textSize="20sp"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/accel_y_val" />
+
+    <TextView
+        android:id="@+id/accel_y_val"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="16dp"
+        android:layout_marginEnd="128dp"
+        android:text="0"
+        android:textSize="20sp"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/accel_x_val" />
+
+    <TextView
+        android:id="@+id/magnetometer"
+        android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:layout_marginStart="15dp"
-        android:layout_marginBottom="376dp"
-        android:text="Accelerometer X"
+        android:layout_marginTop="118dp"
+        android:text="Magnetometer"
         android:textSize="20sp"
-        app:layout_constraintBottom_toTopOf="@+id/register_button"
-        app:layout_constraintStart_toStartOf="parent" />
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/gyroscope" />
+
+    <TextView
+        android:id="@+id/gyroscope"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="33dp"
+        android:layout_marginTop="118dp"
+        android:text="Gyroscope"
+        android:textSize="20sp"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/accelerometer" />
+
+    <TextView
+        android:id="@+id/accelerometer"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="16dp"
+        android:layout_marginTop="75dp"
+        android:text="Accelerometer"
+        android:textSize="20sp"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent" />
 
     <Button
         android:id="@+id/register_button"
         style="@android:style/Widget.Material.Button.Colored"
-        android:layout_width="155dp"
+        android:layout_width="150dp"
         android:layout_height="50dp"
         android:layout_marginStart="32dp"
-        android:layout_marginTop="532dp"
         android:layout_marginEnd="37dp"
         android:layout_marginBottom="150dp"
         android:text="Register"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toStartOf="@+id/stop_button"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toTopOf="parent" />
+        app:layout_constraintStart_toStartOf="parent" />
 
     <Button
         android:id="@+id/stop_button"
         style="@android:style/Widget.DeviceDefault.Button.Colored"
-        android:layout_width="155dp"
+        android:layout_width="150dp"
         android:layout_height="50dp"
         android:layout_marginStart="37dp"
-        android:layout_marginTop="532dp"
         android:layout_marginEnd="32dp"
         android:layout_marginBottom="150dp"
         android:text="unregister"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintStart_toEndOf="@+id/register_button"
+        app:layout_constraintStart_toEndOf="@+id/register_button" />
+
+    <TextView
+        android:id="@+id/accel_x_val"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="32dp"
+        android:layout_marginEnd="128dp"
+        android:text="0"
+        android:textSize="20sp"
+        app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintTop_toTopOf="parent" />
 
     <TextView
-        android:id="@+id/value_for_x"
+        android:id="@+id/accel_X"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:layout_marginStart="100dp"
-        android:layout_marginBottom="57dp"
+        android:layout_marginTop="32dp"
+        android:layout_marginEnd="86dp"
+        android:text="X"
+        android:textSize="20sp"
+        app:layout_constraintEnd_toStartOf="@+id/accel_x_val"
+        app:layout_constraintTop_toTopOf="parent" />
+
+    <TextView
+        android:id="@+id/mag_x_val"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="32dp"
+        android:layout_marginEnd="128dp"
         android:text="0"
         android:textSize="20sp"
-        app:layout_constraintBottom_toTopOf="@+id/value_for_y"
-        app:layout_constraintStart_toEndOf="@+id/accel_X" />
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/gyro_z_val" />
+
+    <TextView
+        android:id="@+id/mag_y_val"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="16dp"
+        android:layout_marginEnd="128dp"
+        android:text="0"
+        android:textSize="20sp"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/mag_x_val" />
+
+    <TextView
+        android:id="@+id/mag_z_val"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="16dp"
+        android:layout_marginEnd="128dp"
+        android:text="0"
+        android:textSize="20sp"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/mag_y_val" />
+
+    <TextView
+        android:id="@+id/mag_X"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="32dp"
+        android:layout_marginEnd="86dp"
+        android:text="X"
+        android:textSize="20sp"
+        app:layout_constraintEnd_toStartOf="@+id/mag_x_val"
+        app:layout_constraintTop_toBottomOf="@+id/gyro_Z" />
+
+    <TextView
+        android:id="@+id/mag_Y"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="16dp"
+        android:layout_marginEnd="86dp"
+        android:text="Y"
+        android:textSize="20sp"
+        app:layout_constraintEnd_toStartOf="@+id/mag_y_val"
+        app:layout_constraintTop_toBottomOf="@+id/mag_X" />
+
+    <TextView
+        android:id="@+id/mag_Z"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="16dp"
+        android:layout_marginEnd="86dp"
+        android:text="Z"
+        android:textSize="20sp"
+        app:layout_constraintEnd_toStartOf="@+id/mag_z_val"
+        app:layout_constraintTop_toBottomOf="@+id/mag_Y" />
 
 </androidx.constraintlayout.widget.ConstraintLayout>

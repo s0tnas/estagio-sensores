@@ -1,16 +1,10 @@
 package com.example.myapplication
 
-import android.hardware.Sensor
 import android.hardware.SensorEvent
 import android.hardware.SensorEventListener
 import android.hardware.SensorManager
-import android.util.Log
 
 class AccelerometerSensorListener : SensorEventListener {
-
-    companion object {
-        private const val TAG: String = "AccelerometerSensorListener"
-    }
 
     private lateinit var sensorManager: SensorManager
     private lateinit var ourAccelerometerViewModel: AccelerometerViewModel
@@ -21,9 +15,9 @@ class AccelerometerSensorListener : SensorEventListener {
     }
 
     override fun onSensorChanged(event: SensorEvent) {
-        AccelerometerData.valueX = event.values[0]
-        AccelerometerData.valueY = event.values[1]
-        AccelerometerData.valueZ = event.values[2]
+        AccelerometerData.accel_valueX = event.values[0]
+        AccelerometerData.accel_valueY = event.values[1]
+        AccelerometerData.accel_valueZ = event.values[2]
         AccelerometerData.accuracy = event.accuracy
         ourAccelerometerViewModel.currentAccelerometerData.value = AccelerometerData
 
@@ -31,5 +25,5 @@ class AccelerometerSensorListener : SensorEventListener {
         SensorFirestoreHelper.saveSensorReading("ACCELEROMETER", event.values, event.accuracy)
     }
 
-    override fun onAccuracyChanged(sensor: Sensor?, accuracy: Int) {}
+    override fun onAccuracyChanged(sensor: android.hardware.Sensor?, accuracy: Int) {}
 }
